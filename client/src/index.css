@@ -1,0 +1,52 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+@import "@fontsource/lora/400.css";
+@import "@fontsource/lora/500.css";
+@import "@fontsource/lora/600.css";
+@import "@fontsource/lora/700.css";
+
+@import "tailwindcss";
+
+@theme {
+    /* Brand colors */
+    --color-primary: #6B4226;
+    --color-primary-dark: #52321D;
+    --color-secondary: #8A9A7B;
+    --color-accent: #C4876C;
+
+    /* Neutral colors */
+    --color-background: #FAF7F2;
+    --color-surface: #FFFFFF;
+    --color-foreground: #30251F;
+    --color-muted: #756B64;
+    --color-border: #E5DED5;
+
+    /* Typography */
+    --font-sans: "Inter", sans-serif;
+    --font-heading: "Lora", serif;
+
+    /* Layout spacing */
+    --spacing-section: 5rem;
+    --spacing-section-mobile: 3rem;
+    --spacing-container: 1.5rem;
+
+    /* Container width */
+    --container-content: 80rem;
+}
+
+@layer base {
+    body {
+        @apply bg-background text-foreground font-sans antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-heading;
+    }
+
+    button {
+        @apply cursor-pointer;
+    }
+}
