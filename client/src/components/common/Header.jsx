@@ -17,7 +17,7 @@ const Header = () => {
     const closeMenu = () => setIsMenuOpen(false)
 
     return (
-        <header className="relative  border-b z-50 border-border bg-surface">
+        <header className="relative border-b z-50 border-border bg-surface">
 
             <div className="mx-auto flex h-20 max-w-content items-center justify-between gap-6 px-container">
 
@@ -66,9 +66,9 @@ const Header = () => {
                     type="button"
                     aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
                     aria-expanded={isMenuOpen}
-                    aria-controls="mobile-navigation"
+                    aria-controls={isMenuOpen ? 'mobile-navigation' : undefined}
                     onClick={() => setIsMenuOpen((previous) => !previous)}
-                    className="rounded-lg p-2 text-foreground transition-colors hover:bg-background lg:hidden"
+                    className="rounded-lg p-2.5 text-foreground transition-colors hover:bg-background lg:hidden"
                 >
                     {isMenuOpen ? (
                         <X size={26} />

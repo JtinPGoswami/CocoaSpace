@@ -7,7 +7,7 @@ const MobileMenu = ({ navigation, isOpen, onClose }) => {
         <nav
             id="mobile-navigation"
             aria-label="Mobile navigation"
-            className="absolute inset-x-0 top-full z-50 border-t border-border bg-surface shadow-lg lg:hidden"
+            className="border-t border-border bg-surface shadow-lg lg:hidden"
         >
             <div className="mx-auto flex max-w-content flex-col gap-2 px-container py-4">
 

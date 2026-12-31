@@ -47,12 +47,12 @@ const Footer = () => {
                             Explore
                         </h2>
 
-                        <ul className="mt-4 space-y-3">
+                        <ul className="mt-4 space-y-0">
                             {exploreLinks.map(({ label, path }) => (
                                 <li key={path}>
                                     <Link
                                         to={path}
-                                        className="text-sm text-background/80 transition-colors hover:text-white hover:underline"
+                                        className="inline-flex min-h-11 items-center text-sm text-background/80 transition-colors hover:text-white hover:underline"
                                     >
                                         {label}
                                     </Link>
@@ -67,12 +67,12 @@ const Footer = () => {
                             Information
                         </h2>
 
-                        <ul className="mt-4 space-y-3">
+                        <ul className="mt-4 space-y-0">
                             {informationLinks.map(({ label, path }) => (
                                 <li key={path}>
                                     <Link
                                         to={path}
-                                        className="text-sm text-background/80 transition-colors hover:text-white hover:underline"
+                                        className="inline-flex min-h-11 items-center text-sm text-background/80 transition-colors hover:text-white hover:underline"
                                     >
                                         {label}
                                     </Link>

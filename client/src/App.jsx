@@ -10,10 +10,10 @@ const App = () => {
 
             <Header />
 
-            <main className="min-h-[60vh] flex-1">
+            <main className="flex-1">
                 <Routes>
                     <Route path="/" element={<Home />} />
-                    <Route path="*" element={null} />
+                    <Route path="*" element={<Home />} />
                 </Routes>
             </main>
 

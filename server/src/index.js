@@ -1,4 +1,6 @@
+import { fileURLToPath } from 'node:url';
 import express from 'express';
+import compression from 'compression';
 import cors from 'cors';
 import helmet from 'helmet';
 import dotenv from 'dotenv';
@@ -22,8 +24,19 @@ app.get('/api/health', (req, res) => {
     });
 });
 
+const staging = process.env.NODE_ENV === 'staging';
+if (staging) {
+    const dist = fileURLToPath(new URL('../../client/dist/', import.meta.url));
+    app.use(compression());
+    app.use(express.static(dist));
+    app.get('/{*path}', (req, res, next) => {
+        if (req.path.startsWith('/api/') || !req.accepts('html')) return next();
+        res.sendFile('index.html', { root: dist });
+    });
+}
+
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
+app.listen(PORT, staging ? '127.0.0.1' : undefined, () => {
     console.log(`Server running on port ${PORT}`);
 });
